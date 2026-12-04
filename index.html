@@ -147,7 +147,7 @@ const DIES = [
   { t: 'Pla de spa', foto: 'despertar-amb-ella', peu: 'Despertar amb tu',
     text: `Avui toca spa a casa: mascareta, manta i res de presses. T'ho mereixes. Si vols companyia, m'apunto (a la mascareta també, no em jutgis).` },
   { t: 'Aquest és una mica per a mi', foto: 'img-4969', peu: 'Nosaltres i el mirall',
-    text: `Aquest regal és... diguem-ne que també el gaudiré jo 😏 No diré res més. Potser millor obrir-lo quan no hi hagi ningú a prop.` },
+    text: `Aquest regal és... diguem-ne que també el gaudiré jo 😏 No diré res més. Ara només falta que me'ls ensenyis.` },
   { t: 'Tu tries, jo convido', foto: 'descansant-a-un-hotel-a-l-estiu', peu: 'Escapada d\'estiu',
     text: `Tu tries el lloc i jo m'encarrego de la resta. Sushi, la Tagliatella, un bon plat de pasta o alguna cosa nova: decideixes tu. I després, un còctel per brindar per nosaltres.`,
     vale: 'Un sopar on tu vulguis + un còctel', canco: ['Y si lo hacemos', 'Dani Fernández'] },
@@ -221,7 +221,7 @@ function inici() {
   const avui = ara.getFullYear() === ANY && ara.getMonth() === 11 ? ara.getDate() : 0;
   app.innerHTML = `
     <h1>L'advent de <em>l'Ingrid</em></h1>
-    <p class="sub">24 dies, 24 sorpreses. Un sobre i un QR cada dia.</p>
+    <p class="sub">24 dies, 24 sorpreses. Obre el sobre del dia i digue'm què hi has trobat.</p>
     <span class="comptador">❤️ Portem ${diesJunts()} dies junts</span>
     <div class="graella">
       ${DIES.map((d, i) => {
