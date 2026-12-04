@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'advent de l'Ingrid</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verd: #0f3b2c; --verd-2: #16523d; --vermell: #b3202a; --vermell-2: #d8343f;
+    --or: #e8b54d; --crema: #fff7e8; --tinta: #2a1a14; --blau: #6fa8dc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--crema);
+    font: 17px/1.6 Nunito, system-ui, sans-serif;
+    background: radial-gradient(ellipse at top, var(--verd-2), var(--verd) 60%, #0a2a1f);
+    overflow-x: hidden;
+  }
+  #neu { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1, h2 { font-family: Fraunces, serif; font-weight: 600; margin: 0; line-height: 1.15; }
+  h1 { font-size: clamp(2rem, 6vw, 3.4rem); text-align: center; }
+  h1 em { color: var(--or); font-style: italic; }
+  .sub { text-align: center; opacity: .85; margin: 8px 0 0; }
+  .comptador {
+    display: block; width: fit-content; margin: 20px auto 32px; padding: 8px 18px;
+    border: 1px solid rgba(232,181,77,.5); border-radius: 999px; color: var(--or); font-weight: 700;
+  }
+  a { color: inherit; }
+
+  /* Graella de portes */
+  .graella { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
+  .porta {
+    position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; text-decoration: none;
+    display: grid; place-items: center; background: var(--vermell);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.12), 0 6px 18px rgba(0,0,0,.35);
+    transition: transform .2s;
+  }
+  .porta:nth-child(3n+2) { background: var(--verd-2); }
+  .porta:nth-child(4n+3) { background: #8a1b22; }
+  .porta:hover { transform: translateY(-3px) rotate(-1deg); }
+  .porta .num { font: 600 2.6rem Fraunces, serif; position: relative; z-index: 1; text-shadow: 0 2px 8px rgba(0,0,0,.5); }
+  .porta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+  .porta.tancada::after { content: "🔒"; position: absolute; bottom: 8px; right: 10px; font-size: 1rem; opacity: .8; }
+  .porta.avui { outline: 3px solid var(--or); outline-offset: 3px; animation: batec 1.6s infinite; }
+  @keyframes batec { 50% { outline-color: transparent; } }
+  .porta::before { /* llaç */
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(90deg, transparent 46%, rgba(232,181,77,.75) 46% 54%, transparent 54%),
+                linear-gradient(0deg, transparent 46%, rgba(232,181,77,.75) 46% 54%, transparent 54%);
+  }
+  .porta.oberta::before { display: none; }
+
+  /* Pàgina del dia */
+  .tornar { display: inline-block; margin-bottom: 20px; text-decoration: none; opacity: .85; }
+  .targeta {
+    background: var(--crema); color: var(--tinta); border-radius: 22px; padding: 28px 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.45); position: relative; overflow: hidden;
+  }
+  .targeta::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+    background: repeating-linear-gradient(45deg, var(--vermell) 0 14px, var(--crema) 14px 28px); }
+  .dia-etiqueta { font: 600 1rem Fraunces, serif; color: var(--vermell); letter-spacing: .08em; text-transform: uppercase; }
+  .targeta h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); margin: 4px 0 18px; }
+  .polaroid {
+    background: #fff; padding: 10px 10px 40px; border-radius: 4px; max-width: 420px; margin: 0 auto 22px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2); transform: rotate(-2deg); position: relative;
+  }
+  .polaroid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .polaroid span { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font: 600 1.35rem Caveat, cursive; color: #555; }
+  .text { font-size: 1.08rem; }
+  .signatura { font: 600 1.6rem Caveat, cursive; color: var(--vermell); text-align: right; margin-top: 8px; }
+  .canco {
+    display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 16px; border-radius: 14px;
+    background: #1db95415; border: 1px solid #1db95455; text-decoration: none; color: var(--tinta);
+  }
+  .canco b { display: block; }
+  .vale {
+    margin: 22px 0 6px; padding: 20px; border: 3px dashed var(--vermell); border-radius: 14px; text-align: center;
+    background: repeating-linear-gradient(-45deg, #fff 0 10px, #fff3f3 10px 20px);
+  }
+  .vale small { letter-spacing: .2em; text-transform: uppercase; color: var(--vermell); font-weight: 700; }
+  .vale strong { display: block; font: 600 1.5rem Fraunces, serif; margin: 6px 0; }
+  .vale button {
+    margin-top: 10px; padding: 10px 22px; border: 0; border-radius: 999px; background: var(--vermell);
+    color: #fff; font: 700 1rem Nunito, sans-serif; cursor: pointer;
+  }
+  .vale.usat { opacity: .6; } .vale.usat button { background: #777; }
+  .navegacio { display: flex; justify-content: space-between; margin-top: 22px; }
+  .navegacio a { text-decoration: none; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.1); }
+  .galeria { columns: 2 160px; gap: 10px; margin-top: 22px; }
+  .galeria figure { margin: 0 0 10px; break-inside: avoid; }
+  .galeria img { width: 100%; border-radius: 10px; display: block; }
+  .galeria figcaption { font: 600 1.15rem Caveat, cursive; color: #666; text-align: center; }
+
+  /* Bloquejat */
+  .bloquejat { text-align: center; padding-top: 30px; }
+  .coco { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; border: 6px solid var(--or);
+          box-shadow: 0 10px 30px rgba(0,0,0,.4); animation: balanceig 2.4s ease-in-out infinite; }
+  @keyframes balanceig { 50% { transform: rotate(6deg); } }
+  .bafarada { display: inline-block; background: var(--crema); color: var(--tinta); padding: 14px 20px; border-radius: 18px; margin: 18px 0; font-weight: 700; max-width: 420px; }
+  .compte { font: 600 clamp(1.6rem, 7vw, 2.6rem) Fraunces, serif; color: var(--or); }
+
+  .peu { text-align: center; margin-top: 40px; opacity: .75; font-size: .9rem; }
+  .peu img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 8px; border: 2px solid var(--or); }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } #neu { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="neu" aria-hidden="true"></canvas>
+<main id="app"></main>
+
+<script>
+// ===== Dades =====
+const ANY = 2026;
+const ANIVERSARI = new Date(2025, 9, 10); // 10 d'octubre de 2025
+const COCO = 'fotos/img-2265.jpg';
+const spotify = q => 'https://open.spotify.com/search/' + encodeURIComponent(q);
+
+const DIES = [
+  { t: 'Una carta per començar', foto: 'cala-secreta', peu: 'La cala secreta',
+    text: `Bon dia, amor! Comença el compte enrere fins a Nadal i el primer regal havia de ser el més meu de tots: una carta escrita a mà (lletra lletja inclosa). Llegeix-la amb calma, sense presses. Encara queden 23 sorpreses més.`,
+    canco: ['Contigo', 'Lucho RK'] },
+  { t: 'Dolç de benvinguda', foto: 'cocktail-i-musica-junts', peu: 'Còctel i música',
+    text: `Dia 2 i ja toca xocolata. Norma de la casa: no estàs obligada a compartir-la amb mi... però si ho fas, no em queixaré gens.` },
+  { t: 'Desembre té gust de Nadal', foto: 'primer-nadal', peu: 'El nostre primer Nadal',
+    text: `Una tassa nadalenca perquè tot el mes tingui gust de Nadal: cafè, cacau o el que et vingui de gust. Cada cop que la facis servir, pensa que algú t'estima moltíssim. Per si hi havia dubtes, aquest algú sóc jo.` },
+  { t: 'Una mica de color', foto: 'primera-acompayada-a-la-pelu', peu: 'Primer cop que et vaig acompanyar a la pelu',
+    text: `Ja ho sé, no et cal res per estar guapíssima. Però com que sé que t'encanta, aquí tens una mica de maquillatge. Després em deus una passarel·la, eh?` },
+  { t: 'Les coses que fas bé', foto: 'primera-foto-a-casa-seva', peu: 'Primera foto a casa teva',
+    text: `Una llibreta per organitzar-te, i per a una cosa encara més important: apuntar cada dia una cosa que hagis fet bé. Perquè en fas moltes, amor, i de vegades no te n'adones. Si algun dia no se t'acut res, pots posar "he aguantat en Joan". Compta doble.`,
+    canco: ['Solo tienes que avisar', 'Dani Fernández'] },
+  { t: 'Recàrrega de xocolata', foto: 'img-4360', peu: 'Nosaltres, en estat pur',
+    text: `Sí, una altra vegada xocolata. No és falta d'imaginació, és que conec els meus clàssics. Si són Chocoflakes o Príncipe, no et queixis 😉` },
+  { t: 'Un substitut (temporal)', foto: 'img-2264', peu: 'En Coco, vigilant',
+    text: `Per a les nits que no sóc al teu costat, aquí tens un substitut per abraçar. Que quedi clar que el titular continuo sent jo. I que en Coco no s'assabenti, que és molt gelós.` },
+  { t: 'En Coco als teus peus', foto: 'img-2266', peu: 'El rei de la casa',
+    text: `Ara podràs portar en Coco a sobre allà on vagis. Mitjons nous perquè aquest hivern no passis fred... i perquè el teu gosset sigui encara més famós.` },
+  { t: 'Pla de spa', foto: 'despertar-amb-ella', peu: 'Despertar amb tu',
+    text: `Avui toca spa a casa: mascareta, manta i res de presses. T'ho mereixes. Si vols companyia, m'apunto (a la mascareta també, no em jutgis).` },
+  { t: 'Aquest és una mica per a mi', foto: 'img-4969', peu: 'Nosaltres i el mirall',
+    text: `Aquest regal és... diguem-ne que també el gaudiré jo 😏 No diré res més. Potser millor obrir-lo quan no hi hagi ningú a prop.` },
+  { t: 'Tu tries, jo convido', foto: 'descansant-a-un-hotel-a-l-estiu', peu: 'Escapada d\'estiu',
+    text: `Tu tries el lloc i jo m'encarrego de la resta. Sushi, la Tagliatella, un bon plat de pasta o alguna cosa nova: decideixes tu. I després, un còctel per brindar per nosaltres.`,
+    vale: 'Un sopar on tu vulguis + un còctel', canco: ['Y si lo hacemos', 'Dani Fernández'] },
+  { t: 'Sucre de dissabte', foto: 'veient-futbol', peu: 'Dia de futbol',
+    text: `Una bossa de llaminadures per a un dissabte de sofà, manta i peli. Les pots menjar totes tu, però si te'n sobra alguna, ja saps on sóc.` },
+  { t: 'Nit de cine', foto: 'primer-avio-junts', peu: 'El primer avió junts',
+    text: `Cine a la Maquinista, i tot inclòs: entrades i menjar. Tu tries la peli. Fins i tot si és molt romàntica, ho prometo (i potser no em queixaré).`,
+    vale: 'Cine a la Maquinista: entrades + menjar, tot inclòs', canco: ['Conexión psíquica', 'Aitana'] },
+  { t: 'Olor de Nadal', foto: 'img-4516', peu: 'Preparats per sortir',
+    text: `Un ambientador perquè casa teva faci olor de Nadal. I quan vingui jo, encara millor olor (o això vull creure).` },
+  { t: 'El clàssic dels clàssics', foto: 'sant-joan', peu: 'Revetlla de Sant Joan',
+    text: `Torró Suchard: el millor torró del món i no accepto discussió. Si te'l menges sencer avui mateix, et prometo que no ho diré a ningú.` },
+  { t: 'Per als matins amb pressa', foto: 'img-3428', peu: 'En Coco, mode dilluns',
+    text: `Per als matins que vas tard (ja saps de què parlo 😇). Trenta segons i estàs perfecta. Bé, ja ho estàs, però així també tens els cabells perfectes.` },
+  { t: 'Segona ronda', foto: 'primer-sant-joan', peu: 'El nostre primer Sant Joan',
+    text: `Segona ronda de maquillatge! Ara tens l'excusa perfecta per arreglar-te, i jo per sortir a presumir de tu.` },
+  { t: 'Els nostres moments', foto: 'viatjant-felicos', peu: 'Viatjant feliços',
+    text: `Avui et regalo moments: fotos nostres, cadascuna amb la seva dedicatòria. Des d'aquell grup de Blanes on ens vam anar coneixent a poc a poc, fins a València, Pamplona (dues vegades!), Sant Sebastià, Madrid, París, Milà i totes les escapades a Llívia. Aquí sota en tens unes quantes més.`,
+    galeria: true, canco: ['Saber de ti', 'Hey Kid'] },
+  { t: 'Recta final', foto: 'img-4985', peu: 'Somriures de grada',
+    text: `Queden cinc dies per Nadal i la xocolata no pot faltar. Recarrega energia, que comença la recta final.` },
+  { t: 'Un altre racó', foto: 'img-4527', peu: 'Abans de sortir',
+    text: `Un altre ambientador, aquest per a un altre racó. Quan una cosa funciona, es repeteix. Potser per a la casa de Llívia? 🏔️`,
+    canco: ['Lo siento', 'Viva Suecia, Dani Fernández'] },
+  { t: 'L\'última xocolata', foto: 'primera-foto-d-un-viatge-junts', peu: 'El primer viatge junts',
+    text: `L'última xocolata del calendari, prometo. Bé... del calendari. La resta de l'any no prometo res.` },
+  { t: 'Allà on siguin', foto: 'llac-de-como', peu: 'Llac de Como',
+    text: `Encara no sabem ni la data ni el lloc, però siguin on siguin, hi anirem junts. Prepara el millor modelet.`,
+    vale: 'Anem als Premios Ídolo, siguin on siguin', canco: ['Port Pelegrí', 'Guitarricadelafuente'] },
+  { t: 'Somnis bonics', foto: 'img-2265', peu: 'Mode descans: activat',
+    text: `Demà és l'últim dia i vull que dormis com una reina. Un antifaç de Zara Home per descansar com et mereixes... i per somiar amb el que t'espera demà.`,
+    canco: ['Duele un montón despedirse de ti', 'Aitana'] },
+  { t: 'Bon Nadal, amor', foto: 'tornant-reforcats-del-viatge', peu: 'Tornant reforçats',
+    text: `Nit de Nadal. 24 dies, 24 sorpreses, i l'última és aquesta: un anell perquè cada vegada que el miris recordis com t'estimo. Gràcies per aquest any, per cada viatge, per cada riure i per cada "amor". Amb tu, tot és millor.`,
+    canco: ['Man I Need', 'Olivia Dean'] },
+];
+
+const GALERIA = [
+  ['cala-secreta', 'La cala secreta'], ['primer-nadal', 'Primer Nadal'], ['primera-foto-a-casa-seva', 'Primera foto a casa teva'],
+  ['primera-foto-d-un-viatge-junts', 'Primer viatge'], ['llac-de-como', 'Llac de Como'], ['primer-avio-junts', 'Primer avió'],
+  ['primer-sant-joan', 'Primer Sant Joan'], ['img-4360', ''], ['cocktail-i-musica-junts', 'Còctel i música'],
+  ['tornant-reforcats-del-viatge', 'Tornant reforçats'], ['despertar-amb-ella', 'Despertar amb tu'], ['graduacio-joan', 'La meva graduació'],
+];
+
+// ===== Lògica =====
+const params = new URLSearchParams(location.search);
+const PROVA = params.has('prova'); // shortcut: el bloqueig és només al navegador; algú que sàpiga posar ?prova el salta
+const dia = parseInt(params.get('dia'), 10);
+const ara = new Date();
+const obert = n => PROVA || ara >= new Date(ANY, 11, n);
+const foto = f => `fotos/${f}.jpg`;
+const diesJunts = () => Math.floor((ara - ANIVERSARI) / 864e5);
+const link = n => `?dia=${n}${PROVA ? '&prova' : ''}`;
+const app = document.getElementById('app');
+
+const peu = () => `<p class="peu"><img src="${COCO}" alt="En Coco">Fet amb amor (i supervisat per en Coco)</p>`;
+
+function inici() {
+  const avui = ara.getFullYear() === ANY && ara.getMonth() === 11 ? ara.getDate() : 0;
+  app.innerHTML = `
+    <h1>L'advent de <em>l'Ingrid</em></h1>
+    <p class="sub">24 dies, 24 sorpreses. Un sobre i un QR cada dia.</p>
+    <span class="comptador">❤️ Portem ${diesJunts()} dies junts</span>
+    <div class="graella">
+      ${DIES.map((d, i) => {
+        const n = i + 1, o = obert(n);
+        return `<a class="porta ${o ? 'oberta' : 'tancada'} ${n === avui ? 'avui' : ''}" href="${link(n)}" aria-label="Dia ${n}">
+          ${o ? `<img src="${foto(d.foto)}" alt="" loading="lazy">` : ''}<span class="num">${n}</span></a>`;
+      }).join('')}
+    </div>${peu()}`;
+}
+
+function bloquejat(n) {
+  const objectiu = new Date(ANY, 11, n);
+  app.innerHTML = `
+    <a class="tornar" href="index.html${PROVA ? '?prova' : ''}">← Tots els dies</a>
+    <div class="bloquejat">
+      <img class="coco" src="${COCO}" alt="En Coco">
+      <div><span class="bafarada">Ei, ei, ei, amor! 🐾 Encara no és el dia ${n}. En Coco vigila que no facis trampes.</span></div>
+      <div class="compte" id="compte"></div>
+    </div>${peu()}`;
+  const tic = () => {
+    const s = Math.max(0, Math.floor((objectiu - new Date()) / 1000));
+    if (!s) return location.reload();
+    document.getElementById('compte').textContent =
+      `${Math.floor(s / 86400)}d ${Math.floor(s % 86400 / 3600)}h ${Math.floor(s % 3600 / 60)}m ${s % 60}s`;
+  };
+  tic(); setInterval(tic, 1000);
+}
+
+function paginaDia(n) {
+  const d = DIES[n - 1];
+  const clau = 'vale-usat-' + n;
+  let usat = false; try { usat = localStorage.getItem(clau) === '1'; } catch {}
+  app.innerHTML = `
+    <a class="tornar" href="index.html${PROVA ? '?prova' : ''}">← Tots els dies</a>
+    <article class="targeta">
+      <div class="dia-etiqueta">Dia ${n} de desembre</div>
+      <h2>${d.t}</h2>
+      <figure class="polaroid"><img src="${foto(d.foto)}" alt="${d.peu}"><span>${d.peu}</span></figure>
+      <p class="text">${d.text}</p>
+      ${d.vale ? `<div class="vale ${usat ? 'usat' : ''}" id="vale">
+          <small>Vale per a l'Ingrid</small><strong>${d.vale}</strong>
+          <div>Canviable quan tu vulguis · Sense data de caducitat</div>
+          <button type="button" id="bescanviar">${usat ? 'Ja bescanviat ✓' : 'Bescanviar'}</button></div>` : ''}
+      <div class="signatura">T'estimo, Joan</div>
+      ${d.canco ? `<a class="canco" href="${spotify(d.canco[0] + ' ' + d.canco[1])}" target="_blank" rel="noopener">
+          <span style="font-size:1.8rem">🎵</span><span><b>${d.canco[0]}</b>${d.canco[1]} · la nostra cançó d'avui</span></a>` : ''}
+      ${d.galeria ? `<div class="galeria">${GALERIA.map(([f, c]) =>
+          `<figure><img src="${foto(f)}" alt="${c}" loading="lazy">${c ? `<figcaption>${c}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+    </article>
+    <nav class="navegacio">
+      ${n > 1 ? `<a href="${link(n - 1)}">← Dia ${n - 1}</a>` : '<span></span>'}
+      ${n < 24 ? `<a href="${link(n + 1)}">Dia ${n + 1} →</a>` : '<span></span>'}
+    </nav>${peu()}`;
+  const b = document.getElementById('bescanviar');
+  if (b) b.onclick = () => {
+    if (usat || !confirm('Segur que el vols bescanviar ara? 😊')) return;
+    try { localStorage.setItem(clau, '1'); } catch {}
+    document.getElementById('vale').classList.add('usat'); b.textContent = 'Ja bescanviat ✓'; usat = true;
+  };
+}
+
+if (dia >= 1 && dia <= 24) obert(dia) ? paginaDia(dia) : bloquejat(dia);
+else inici();
+
+// ===== Neu =====
+const c = document.getElementById('neu'), x = c.getContext('2d');
+let flocs = [];
+const mida = () => { c.width = innerWidth; c.height = innerHeight;
+  flocs = Array.from({ length: Math.min(120, innerWidth / 8) }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 2.5 + .8, v: Math.random() * .6 + .3 })); };
+mida(); addEventListener('resize', mida);
+(function cau() {
+  x.clearRect(0, 0, c.width, c.height); x.fillStyle = 'rgba(255,255,255,.8)';
+  for (const f of flocs) { f.y += f.v; f.x += Math.sin(f.y / 40) * .3; if (f.y > c.height) f.y = -5;
+    x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7); x.fill(); }
+  requestAnimationFrame(cau);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR per imprimir</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; background: #fff; color: #222; }
+  .avis { background: #fff3cd; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; }
+  .full { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8mm; }
+  .qr { border: 1px dashed #bbb; border-radius: 8px; padding: 4mm; text-align: center; break-inside: avoid; }
+  .qr svg { width: 100%; height: auto; }
+  .qr b { display: block; font-size: 22px; color: #b3202a; }
+  .qr small { color: #666; }
+  @media print { .avis { display: none; } body { padding: 0; } }
+</style>
+</head>
+<body>
+<p class="avis" id="avis"></p>
+<div class="full" id="full"></div>
+<script>
+// Els QR apunten a la mateixa carpeta on està aquesta pàgina, així que obre-la des de GitHub Pages abans d'imprimir.
+const base = location.href.replace(/qr\.html.*$/, '');
+document.getElementById('avis').innerHTML = location.protocol === 'file:'
+  ? '⚠️ Estàs obrint això en local: aquests QR no funcionaran al mòbil. Obre <b>qr.html</b> des de l\'adreça de GitHub Pages i imprimeix-lo des d\'allà.'
+  : `Els QR apunten a <b>${base}</b>. Imprimeix (Cmd+P), retalla i enganxa cada un al seu sobre.`;
+document.getElementById('full').innerHTML = Array.from({ length: 24 }, (_, i) => {
+  const q = qrcode(0, 'M'); q.addData(`${base}?dia=${i + 1}`); q.make();
+  return `<div class="qr"><b>${i + 1}</b>${q.createSvgTag({ cellSize: 4, margin: 2, scalable: true })}<small>Escaneja'm 🎄</small></div>`;
+}).join('');
+</script>
+</body>
+</html>
