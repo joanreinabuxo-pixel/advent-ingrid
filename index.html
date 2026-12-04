@@ -80,17 +80,36 @@
     background: #1db95415; border: 1px solid #1db95455; text-decoration: none; color: var(--tinta);
   }
   .canco b { display: block; }
+  /* Vale en format entrada */
   .vale {
-    margin: 22px 0 6px; padding: 20px; border: 3px dashed var(--vermell); border-radius: 14px; text-align: center;
-    background: repeating-linear-gradient(-45deg, #fff 0 10px, #fff3f3 10px 20px);
+    position: relative; display: grid; grid-template-columns: 1fr auto; margin: 6px -6px 26px;
+    color: var(--crema); border-radius: 18px; overflow: hidden; box-shadow: 0 14px 34px rgba(0,0,0,.35);
+    background: linear-gradient(135deg, var(--vermell), #7d141b);
   }
-  .vale small { letter-spacing: .2em; text-transform: uppercase; color: var(--vermell); font-weight: 700; }
-  .vale strong { display: block; font: 600 1.5rem Fraunces, serif; margin: 6px 0; }
+  .vale::before, .vale::after { /* osques de l'entrada */
+    content: ""; position: absolute; right: 118px; width: 28px; height: 28px; border-radius: 50%; background: var(--crema);
+  }
+  .vale::before { top: -14px; } .vale::after { bottom: -14px; }
+  .vale-cos { padding: 26px 22px; }
+  .vale small { letter-spacing: .22em; text-transform: uppercase; color: var(--or); font-weight: 700; font-size: .78rem; }
+  .vale strong { display: block; font: 600 clamp(1.6rem, 6vw, 2.4rem)/1.15 Fraunces, serif; margin: 10px 0 14px; }
+  .vale-dades { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; opacity: .9; }
+  .vale-dades b { color: var(--or); }
+  .vale-talo {
+    width: 132px; border-left: 3px dashed rgba(255,247,232,.55); display: grid; place-items: center; text-align: center;
+    padding: 18px 10px; background: rgba(0,0,0,.18);
+  }
+  .vale-talo .codi { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 1.05rem monospace; letter-spacing: .2em; color: var(--or); }
   .vale button {
-    margin-top: 10px; padding: 10px 22px; border: 0; border-radius: 999px; background: var(--vermell);
-    color: #fff; font: 700 1rem Nunito, sans-serif; cursor: pointer;
+    margin-top: 18px; padding: 12px 26px; border: 0; border-radius: 999px; background: var(--or);
+    color: var(--tinta); font: 800 1rem Nunito, sans-serif; cursor: pointer;
   }
-  .vale.usat { opacity: .6; } .vale.usat button { background: #777; }
+  .vale.usat { filter: grayscale(1); opacity: .75; }
+  .vale.usat .vale-cos::after {
+    content: "BESCANVIAT"; position: absolute; top: 40%; left: 8%; transform: rotate(-12deg);
+    border: 4px solid var(--crema); padding: 4px 14px; font: 800 1.6rem Nunito, sans-serif; letter-spacing: .1em;
+  }
+  @media (max-width: 480px) { .vale-talo { width: 74px; } .vale::before, .vale::after { right: 60px; } }
   .navegacio { display: flex; justify-content: space-between; margin-top: 22px; }
   .navegacio a { text-decoration: none; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.1); }
   .galeria { columns: 2 160px; gap: 10px; margin-top: 22px; }
@@ -290,12 +309,17 @@ function paginaDia(n) {
     <article class="targeta">
       <div class="dia-etiqueta">Dia ${n} de desembre</div>
       <h2>${d.t}</h2>
+      ${d.vale ? `<div class="vale ${usat ? 'usat' : ''}" id="vale">
+          <div class="vale-cos">
+            <small>🎟️ Vale · Advent ${ANY}</small>
+            <strong>${d.vale}</strong>
+            <div class="vale-dades"><span>Per a: <b>Ingrid</b></span><span>De: <b>Joan</b></span><span>Caduca: <b>mai</b></span></div>
+            <button type="button" id="bescanviar">${usat ? 'Ja bescanviat ✓' : 'Bescanviar'}</button>
+          </div>
+          <div class="vale-talo"><span class="codi">IJ-${String(n).padStart(2, '0')}-${ANY}</span></div>
+        </div>` : ''}
       <figure class="polaroid"><img src="${foto(d.foto)}" alt="${d.peu}"><span>${d.peu}</span></figure>
       <p class="text">${d.text}</p>
-      ${d.vale ? `<div class="vale ${usat ? 'usat' : ''}" id="vale">
-          <small>Vale per a l'Ingrid</small><strong>${d.vale}</strong>
-          <div>Canviable quan tu vulguis · Sense data de caducitat</div>
-          <button type="button" id="bescanviar">${usat ? 'Ja bescanviat ✓' : 'Bescanviar'}</button></div>` : ''}
       <div class="signatura">T'estimo, Joan</div>
       ${d.canco ? `<a class="canco" href="${spotify(d.canco[0] + ' ' + d.canco[1])}" target="_blank" rel="noopener">
           <span style="font-size:1.8rem">🎵</span><span><b>${d.canco[0]}</b>${d.canco[1]} · la nostra cançó d'avui</span></a>` : ''}
