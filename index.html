@@ -190,9 +190,9 @@ const DIES = [
 const RESPOSTES = [
   'carta', 'xocola|chocola|bombo', 'tassa|taza', 'maquill|makeup', 'llibreta|libreta|quadern|cuaderno|agenda',
   'xocola|chocola', 'peluix|peluig|peluche', 'mitjo|calcet', 'mascar', 'tanga|tanguit|braguet|lenceri|roba interior',
-  'sopar|cena|coctel|cocktail|restaurant', 'chuche|llamin|gominol|golosin|caramel', 'cine', 'ambient',
+  'vale|sopar|cena|coctel|cocktail|restaurant', 'chuche|llamin|gominol|golosin|caramel', 'vale|cine', 'ambient',
   'torro|turron|suchard', 'xampu|champu', 'maquill|makeup', 'foto', 'xocola|chocola', 'ambient',
-  'xocola|chocola', 'idolo|premi', 'antifa|mascara per dormir|mascara de dormir', 'anell|anillo|singularu',
+  'xocola|chocola', 'vale|idolo|premi', 'antifa|mascara per dormir|mascara de dormir', 'anell|anillo|singularu',
 ].map(r => r.split('|'));
 const normalitza = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/·/g, '').trim();
 const encerta = (n, s) => RESPOSTES[n - 1].some(p => normalitza(s).includes(p));
